@@ -32,3 +32,43 @@ EL PROBLEMA DEL CUMPLEAÑOS (resuelto con Monte Carlo, sin fórmulas)
 APUESTAS: error entre 100 ❌ (entre ~12) | dragón unas 500 ✅ (476) | cumpleaños 6 % ❌ (50,7 %)
 
 TEST BLOQUE 1: 5/6
+
+
+LECCIÓN 1.16 · BLOQUE 2 — CÓMO ELIGE LA IA LA SIGUIENTE PALABRA
+
+EL PROCESO
+- El modelo da una puntuación (logit) a cada palabra → softmax → probabilidades
+  → la RULETA elige una
+- "El cielo es...": azul 66,5 % | gris 14,8 % | bonito 9,0 % | oscuro 5,5 %
+                    naranja 3,3 % | verde 0,7 % | pizza 0,2 %
+- Problema: lo improbable sale de vez en cuando ("el cielo es pizza")
+
+1. TEMPERATURA (dividir los logits entre T antes de la softmax)
+- Baja (0,5): la favorita se lo come todo → azul 92,8 % → pizza 0 de 10.000
+- Normal (1):                              → pizza 17 de 10.000
+- Alta (2): todo se aplana → azul 39,9 %   → pizza 185 de 10.000
+- Baja = predecible (código, datos) | Alta = creativa, pero más disparates
+
+2. TOP-K (quedarse solo con las k más probables)
+- Top-k = 3 → solo azul, gris y bonito → pizza 0 veces
+- Se reparten de nuevo para sumar 100 %: azul pasa de 66,5 % a 73,6 %
+- Defecto: deja SIEMPRE k palabras, esté el modelo seguro o no
+
+3. TOP-P (las más probables hasta sumar p)
+- Top-p = 0,9:
+  temperatura 0,5 → azul (92,8 %) ya pasa del 90 % → queda 1 palabra
+  temperatura 1   → azul + gris + bonito = 90,3 %   → quedan 3
+  temperatura 2   → 5 palabras hasta el 93,8 %      → quedan 5
+- SE ADAPTA: pocas palabras si el modelo está seguro, más si duda
+- Es el ajuste más usado en los chatbots actuales
+
+EN UNA API DE IA (temperature, top_k, top_p)
+- Código, datos, respuestas exactas → temperature 0 - 0,3
+- Chat normal                       → temperature ~0,7 y top_p ~0,9
+- Ideas, poesía                     → temperature 1 - 1,2
+
+APUESTAS: pizza sale más con T=2 ✅ (185) | top-k=3 pizza nunca ✅ (0) | top-p T=0,5 quedan 3 ❌ (queda 1)
+
+TEST BLOQUE 2: 6/6
+
+LECCIÓN 1.16 COMPLETA: 11/12 (bloque 1: 5/6, bloque 2: 6/6)
