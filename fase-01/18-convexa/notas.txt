@@ -1,0 +1,33 @@
+LECCIÓN 1.18 · BLOQUE 1 — CUENCOS Y CORDILLERAS
+
+CONVEXA = UN CUENCO
+- Solo hay UN fondo, y es el mejor posible (mínimo global garantizado)
+- Sueltes la canica donde la sueltes, acaba ahí
+- Ejemplos: regresión lineal, regresión logística, ridge
+
+NO CONVEXA = UNA CORDILLERA
+- Varios valles: la canica se queda en el primero que encuentra
+- MÍNIMO LOCAL = un valle que no es el mejor
+- Las redes neuronales son cordilleras gigantes → cada entrenamiento puede salir distinto
+
+MI SALIDA (10 salidas al azar entre -3 y 3)
+- Cuenco:     1 sitio  → x = 3 (altura 1)
+- Cordillera: 2 sitios → x = -1,47 (altura -5,44, el mejor)
+                         x =  1,35 (altura -2,62, mínimo local)
+
+LA PRUEBA DE LA CUERDA
+- Une dos puntos de la curva con una cuerda tensa
+- Convexa: la curva SIEMPRE queda por debajo de la cuerda
+- Si asoma por encima UNA SOLA VEZ → no es convexa
+- 10.000 parejas: cuenco 0 fallos | cordillera 2.867 fallos
+
+NEWTON vs DESCENSO DEL GRADIENTE
+- Gradiente: solo mira la PENDIENTE (bajar con niebla, a pasitos)
+- Newton: mira también la CURVATURA (la hessiana) → bajar con mapa
+- Valle estrecho x² + 10·y² desde (5, 5): gradiente 78 pasos | Newton 1 paso
+- Newton no se usa en redes enormes: la hessiana es parámetros × parámetros
+  (1.000 millones × 1.000 millones → imposible) → por eso se usa Adam
+
+APUESTAS: cordillera, valles distintos ✅ | cuerda en el cuenco, 0 fallos ✅ | Newton, 1 paso ✅
+
+TEST BLOQUE 1: 5/6
