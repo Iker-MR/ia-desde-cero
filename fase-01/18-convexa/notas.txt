@@ -31,3 +31,40 @@ NEWTON vs DESCENSO DEL GRADIENTE
 APUESTAS: cordillera, valles distintos ✅ | cuerda en el cuenco, 0 fallos ✅ | Newton, 1 paso ✅
 
 TEST BLOQUE 1: 5/6
+
+
+LECCIÓN 1.18 · BLOQUE 2 — OPTIMIZAR CON REGLAS
+
+OPTIMIZAR CON UNA REGLA (restricción)
+- En la vida real casi siempre hay reglas: presupuesto, horas, tamaño...
+- Ejemplo: punto de la carretera x + y = 4 más cercano a mi casa (0, 0)
+- Idea: círculos cada vez más grandes alrededor de casa; el primero que
+  TOCA la carretera (sin cruzarla, tangente) marca el punto
+
+LAGRANGE
+- Convierte esa idea en ecuaciones: 2x = λ, 2y = λ, x + y = 4
+- ¡Es un SISTEMA LINEAL como en la 1.17! → np.linalg.solve
+- Resultado: (2, 2), distancia² = 8 (lo mismo que probando 10.001 puntos a lo bruto)
+
+REGULARIZAR = PONER UNA REGLA: "los pesos no pueden ser muy grandes"
+- L2 (ridge): pesos dentro de un CÍRCULO
+- L1 (lasso): pesos dentro de un ROMBO
+- El error crece en óvalos hasta TOCAR la figura:
+  rombo → toca en un PICO (sobre un eje) → ese peso vale EXACTAMENTE 0
+  círculo → redondo, sin picos → pesos pequeños, pero no cero
+
+MI SALIDA: 10 columnas, solo las 3 primeras importan (reales: 3, -2, 1,5)
+- L2: [2,471 -1,631 1,104 -0,001 -0,037 -0,036 -0,063 0,108 0,008 -0,06] → 0 ceros
+- L1: [2,834 -1,808 1,198 0 0 0 0 0 0 0]                                → 7 ceros
+- ¡L1 encontró exactamente las 3 columnas que importan!
+
+TRUCO PARA NO CONFUNDIRLAS
+- L1 → ROMBO   → PICOS    → CEROS    (apaga columnas → selecciona qué datos sirven)
+- L2 → CÍRCULO → REDONDO  → PEQUEÑOS (encoge todo → estabiliza; weight decay)
+- Es el taxi (L1, rombo) y la paloma (L2, círculo) de la 1.14
+
+APUESTAS: punto (2, 2) ✅ | L2 deja unos 7 ceros ❌ (0) | L1 no deja ceros ❌ (7)
+
+TEST BLOQUE 2: 6/6
+
+LECCIÓN 1.18 COMPLETA: 11/12 (bloque 1: 5/6, bloque 2: 6/6)
