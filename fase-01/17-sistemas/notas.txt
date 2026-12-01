@@ -30,3 +30,40 @@ NÚMERO DE CONDICIÓN (np.linalg.cond) = cuánto amplifica los errores
 APUESTAS: café 1,50 € ✅ | sistema imposible da error ✅ | casi paralelas cambia muchísimo ✅
 
 TEST BLOQUE 1: 3/6
+
+
+LECCIÓN 1.17 · BLOQUE 2 — MÍNIMOS CUADRADOS Y RIDGE
+
+MÁS ECUACIONES QUE INCÓGNITAS
+- 6 pisos (metros → precio en miles €): 50→160, 60→165, 70→205, 80→225, 90→250, 100→275
+- precio = base + por_metro × metros → 6 ecuaciones, 2 incógnitas
+- Ninguna recta pasa por todos (los datos reales tienen ruido)
+
+MÍNIMOS CUADRADOS = la recta que MENOS se equivoca con todos
+- Minimiza la suma de errores al cuadrado (MSE, lección 1.14)
+- ES EXACTAMENTE UNA REGRESIÓN LINEAL
+- Ecuaciones normales: (A.T @ A) x = A.T @ b → sistema cuadrado, se resuelve como en el bloque 1
+- En numpy: np.linalg.lstsq(A, b)
+- Resultado: base 31,2 | 2,43 mil € por metro | MSE 35,3 | 75 m² → 213 mil €
+
+CON POCOS DATOS, LA RECTA COPIA EL RUIDO
+- Recta solo por los 2 primeros pisos (160 y 165): 0,50 por metro (casi plana)
+- MSE en los 6 pisos: 2.787,5 → ¡79 veces peor que mínimos cuadrados!
+
+COLUMNAS CASI IGUALES (metros y pies)
+- Número de condición de A.T @ A: 6 × 10^12
+- Sin regularizar: -6.748 por metro | +627 por pie (¡absurdo!)
+- Piso nuevo de 75 m² (pies redondeados a 807) → ¡25 mil €!
+
+RIDGE (regularización L2) = los ruedines de la bici
+- (A.T @ A + λ·I) x = A.T @ b → sumar un poquito a la diagonal
+- Con λ = 1: 0,02 por metro + 0,25 por pie (≈ 2,7 por metro en total, razonable)
+- Número de condición: de 6 × 10^12 a 4 × 10^6
+- Piso nuevo de 75 m² → 212 mil € (como mínimos cuadrados)
+- En las redes neuronales se llama WEIGHT DECAY: impide que los pesos se disparen
+
+APUESTAS: recta de 2 pisos con error parecido ❌ (79 veces peor) | pesos absurdos ✅ | piso nuevo absurdo ✅ (25 mil €)
+
+TEST BLOQUE 2: 6/6
+
+LECCIÓN 1.17 COMPLETA: 9/12 (bloque 1: 3/6, bloque 2: 6/6)
