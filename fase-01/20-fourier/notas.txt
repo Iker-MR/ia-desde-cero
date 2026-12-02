@@ -1,0 +1,28 @@
+LECCIÓN 1.20 — TRANSFORMADA DE FOURIER (por encima)
+
+LA IDEA: cualquier señal es una MEZCLA DE ONDAS
+- Fourier da LA RECETA: qué ondas lleva y con qué fuerza (el batido de frutas)
+- Frecuencia = cuántas veces sube y baja la onda por segundo
+- FFT = el algoritmo rápido para calcular Fourier (np.fft.rfft)
+
+MI SALIDA: onda de 3/s (fuerza 1,0) + onda de 10/s (fuerza 0,5) + ruido
+- Fourier encontró: 3/s → 0,93 | 10/s → 0,53 | ruido → 0,17 como mucho
+- El ruido se reparte flojito por TODAS las frecuencias; cada onda real
+  concentra su fuerza en UN sitio (farolas en la niebla)
+
+FILTRAR EL RUIDO
+- Borrar de la receta las frecuencias que sobran (> 15/s) y volver a juntar
+  (np.fft.irfft)
+- Error frente a la señal limpia: 0,469 → 0,226 (la mitad)
+- No llega a 0: el ruido de las frecuencias bajas se queda
+
+FFT = FÓRMULA A MANO: diferencia 5,8 × 10^-13 (solo redondeos, lección 1.13)
+
+EN LA IA
+- Voz: Whisper convierte el audio en un ESPECTROGRAMA (frecuencias en el tiempo)
+- Transformer original: codifica la posición con ondas de distintas frecuencias
+  (RoPE, en la 1.19, es la versión con giros)
+
+APUESTAS: ondas al azar por el ruido ❌ (3 y 10 exactas) | el filtro baja el error ✅
+
+TEST: 4/4
