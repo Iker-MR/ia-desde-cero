@@ -1,0 +1,25 @@
+LECCIÓN 1.19 — NÚMEROS COMPLEJOS (por encima)
+
+UN NÚMERO COMPLEJO = UNA FLECHA EN UN PLANO
+- 3 + 4i = 3 a la derecha (parte real) y 4 hacia arriba (parte imaginaria)
+- Longitud con Pitágoras: √(9 + 16) = 5 | ángulo: 53,1°
+- En Python la i se escribe j: z = 3 + 4j | abs(z) = 5
+
+MULTIPLICAR = GIRAR
+- × i → gira 90° (no cambia la longitud)
+- 1 → i → -1 → -i → 1: cuatro veces = una vuelta completa
+- Fórmula de Euler: × e^(i·ángulo) → gira el ángulo que quieras
+  3 + 4i girado 30°: ángulo 53,1° → 83,1°, longitud 5 → 5
+
+PARA QUÉ LO USAN LOS LLM: RoPE (Llama y muchos más)
+- Cada palabra se GIRA un ángulo que depende de su POSICIÓN
+- Al compararlas (producto punto), los giros se compensan y
+  solo queda la DISTANCIA entre ellas
+- Mi salida: posiciones 2-5, 10-13 y 100-103 (distancia 3) → +4,1466 las tres
+             posiciones 2-9 (distancia 7)                 → +3,3796
+- Analogía: dos amigos en un TIOVIVO separados 3 asientos: el ángulo
+  entre ellos es siempre el mismo, dé las vueltas que dé
+
+APUESTAS: × i cuatro veces vuelve a 1 ✅ | RoPE 100-103 distinto ❌ (igual)
+
+TEST: 2/4
