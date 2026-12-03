@@ -45,4 +45,4 @@ def similitud(a, b):
 print("\n=== RoPE: GIRAR CADA PALABRA SEGÚN SU POSICIÓN ===")
 for pos_q, pos_k in [(2, 5), (10, 13), (100, 103), (2, 9)]:
     s = similitud(girar(q, pos_q), girar(k, pos_k))
-    print(f"Palabras en posiciones {pos_q:>3} y {pos_k:>3} (distancia {pos_k - pos_q}): similitud {s:+.4f}")
+    print(f"Palabras en posiciones {pos_q:>3} y {pos_k:>3} (distancia {pos_k - pos_q}): similitud {s:+.4f}"
