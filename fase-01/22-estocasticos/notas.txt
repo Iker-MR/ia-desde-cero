@@ -1,0 +1,35 @@
+LECCIÓN 1.22 · BLOQUE 1 — PASEOS ALEATORIOS Y CADENAS DE MARKOV
+
+ESTOCÁSTICO = con azar → algo que cambia con el tiempo dando pasos al azar
+
+EL PASEO DEL BORRACHO (cada paso +1 o -1 al azar, 10.000 paseantes)
+- POSICIÓN MEDIA ≈ 0 (+0,08): de media, los pasos se compensan
+- DISTANCIA TÍPICA = √pasos: 100 pasos → 10,0 | 400 pasos → 19,8
+- La media es el bar, pero EN EL BAR NO QUEDA NADIE (unos a +10, otros a -10)
+- Regla de la raíz (como en la 1.16): 4 veces más pasos → solo el doble de lejos
+
+CADENA DE MARKOV = el siguiente paso SOLO depende de dónde estás AHORA
+- Matriz de transición (hoy → mañana):
+          sol   nubes  lluvia
+  sol     70 %  20 %   10 %
+  nubes   30 %  40 %   30 %
+  lluvia  20 %  40 %   40 %
+- Dentro de N días: multiplicar N veces por la matriz (dist @ P)
+
+DISTRIBUCIÓN ESTACIONARIA = el reparto al que se llega y ya no cambia
+- Hoy sol:    día 1 → sol 70 % | día 20 → 46 / 31 / 23
+- Hoy lluvia: día 1 → sol 20 % | día 20 → 46 / 31 / 23
+- La cadena OLVIDA cómo empezó (el azúcar en el café)
+- Es el VECTOR PROPIO con AUTOVALOR 1 (lección 1.03)
+- Se usa en: PageRank de Google, MCMC
+
+UN "LLM" DE JUGUETE (cada palabra solo mira la anterior)
+- 'el' → gato, perro, gato, sofa, perro | 'en' → el, la
+- Inventa frases NUEVAS: "el gato come carne" ✓ | "el sofa" ✗
+  "el gato duerme en el gato come pescado" ✗ (pierde el hilo)
+- Memoria de 1 palabra → pierde el hilo enseguida
+- Un LLM es la misma idea, pero mirando MILES de palabras atrás (ventana de contexto)
+
+APUESTAS: paseantes a 0 ❌ (a 10) | día 20 depende de hoy ❌ (igual) | repite las frases ❌ (inventa)
+
+TEST BLOQUE 1: 4/6
