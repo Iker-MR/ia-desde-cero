@@ -33,3 +33,40 @@ UN "LLM" DE JUGUETE (cada palabra solo mira la anterior)
 APUESTAS: paseantes a 0 ❌ (a 10) | día 20 depende de hoy ❌ (igual) | repite las frases ❌ (inventa)
 
 TEST BLOQUE 1: 4/6
+
+
+LECCIÓN 1.22 · BLOQUE 2 — DIFUSIÓN: EL RUIDO QUE CONSTRUYE
+
+LA IDEA DE LOS MODELOS DE DIFUSIÓN (Stable Diffusion, DALL·E, Midjourney)
+- IDA (fácil): añadir ruido poco a poco hasta que solo queda ruido
+  (el castillo de arena que se lleva la marea)
+- VUELTA (difícil): empezar con ruido puro e irlo quitando paso a paso
+  hasta que aparece una imagen
+
+MI SALIDA: 2.000 puntos sobre un aro de radio 2 (nuestra "imagen")
+- Datos originales: 100 % cerca del aro
+- Tras 50 pasos de ruido: 17 % → una nube sin forma
+
+DINÁMICA DE LANGEVIN (la vuelta): en cada paso, cada punto...
+  1. da un pasito HACIA LOS DATOS (la brújula, el "score")
+  2. TIEMBLA un poquito al azar
+  x = x + paso · score(x) + √(2 · paso) · ruido
+- Como una canica que rueda al fondo del cuenco mientras sacuden la mesa
+- Desde ruido puro: paso 10 → 44 % | paso 50 → 95 % | paso 300 → 95 %
+- Más pasos no siempre mejoran → Stable Diffusion usa unos 20-50 pasos
+
+LA BRÚJULA (score)
+- En el aro la escribí a mano (sabía que era un aro)
+- En Stable Diffusion la APRENDE una red neuronal mirando millones de imágenes
+
+EL TEMBLOR
+- Hace que cada imagen generada sea DISTINTA (sin él, todas iguales)
+- Por eso se queda en 95 % y no llega al 100 %
+
+APUESTAS: nube sin forma ✅ | el aro reaparece ✅ | 300 pasos ❌ (con 50 ya basta)
+
+TEST BLOQUE 2: 5/6
+
+LECCIÓN 1.22 COMPLETA: 9/12 (bloque 1: 4/6, bloque 2: 5/6)
+
+═══════════ FASE 1 TERMINADA: 22 DE 22 LECCIONES ═══════════
