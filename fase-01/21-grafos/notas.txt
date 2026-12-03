@@ -1,0 +1,58 @@
+LECCIÓN 1.21 · BLOQUE 1 — REDES, MATRICES Y CAMINOS
+
+GRAFO = COSAS (nodos) unidas por RELACIONES (aristas)
+- Red de 8 amigos: Ana, Bea, Carlos, Dani | Eva (puente) | Fran, Gema, Hugo
+- En la IA: flujos de agentes (LangGraph), GraphRAG, grafos de conocimiento,
+  y el autodiff de la 1.05 (cada operación es un nodo)
+
+MATRIZ DE ADYACENCIA
+- Tabla 8 × 8: 1 si son amigos, 0 si no (simétrica)
+- GRADO = número de amigos = sumar la fila → A.sum(axis=1)
+  Bea, Carlos, Dani y Eva: 3 | los demás: 2
+
+BFS (en anchura) = piedra en un estanque, capa a capa
+- SIEMPRE encuentra el camino MÁS CORTO
+- Ana → Bea → Dani → Eva → Fran → Hugo (5 pasos)
+
+DFS (en profundidad) = laberinto: un pasillo hasta el final, si no, vuelta atrás
+- Llega, pero puede dar rodeos
+- Ana → Bea → Carlos → Dani → Eva → Fran → Hugo (6 pasos)
+
+A @ A = CAMINOS DE 2 PASOS = AMIGOS EN COMÚN
+- Ana y Dani (NO son amigos): 2 en común (vía Bea y vía Carlos)
+- Eva y Hugo: 2 (vía Fran y vía Gema) | Ana y Hugo: 0
+- "Quizá conozcas a...": NO amigos + MUCHOS en común
+
+APUESTAS: Ana → Hugo 5 pasos ✅ | DFS más largo ✅ | A @ A Ana-Dani = 0 ❌ (2)
+
+TEST BLOQUE 1: 5/6
+
+
+LECCIÓN 1.21 · BLOQUE 2 — GRUPOS Y PASO DE MENSAJES
+
+EL LAPLACIANO: L = D - A  (D = diagonal con el grado de cada uno)
+- Nº de AUTOVALORES = 0 → nº de TROZOS SEPARADOS de la red
+  Red completa: [0  0,29  2  2  2,81  4  4  4,9]  → 1 cero (todo conectado)
+  Sin la amistad Dani-Eva: [0  0  2  2  2  4  4  4] → 2 ceros (partida en 2)
+- 2.º autovalor muy pequeño (0,29) → la red CASI está partida (un solo puente)
+
+AGRUPAMIENTO ESPECTRAL: el VECTOR DE FIEDLER (vector propio del 2.º autovalor)
+- Su SIGNO dice el grupo de cada persona:
+  Ana -0,43 | Bea -0,37 | Carlos -0,37 | Dani -0,20  → grupo A
+  Eva +0,20 | Fran +0,37 | Gema +0,37 | Hugo +0,43  → grupo B
+- Los más cercanos a 0 (Dani y Eva) están en la FRONTERA: son el puente
+- Sirve para detectar comunidades (redes sociales, temas en GraphRAG)
+
+PASO DE MENSAJES = cómo "piensa" una RED NEURONAL DE GRAFOS (GNN)
+- En cada ronda, cada nodo se queda con la MEDIA de sí mismo y sus vecinos
+- El gusto de Ana (1) se contagia como un rumor: Hugo lo recibe en la ronda 5
+  (Ana-Hugo estaban a 5 pasos: CADA RONDA AVANZA UN SALTO)
+- GNN con k capas → cada nodo "ve" hasta k saltos
+- Demasiadas capas → todos acaban pareciéndose (ronda 5: 0,20 / 0,19 / 0,19)
+  → por eso las GNN suelen tener pocas capas
+
+APUESTAS: 1 cero en la red completa ✅ | Fiedler separa los grupos ✅ | Hugo en la ronda 5 ✅
+
+TEST BLOQUE 2: 4/6
+
+LECCIÓN 1.21 COMPLETA: 9/12 (bloque 1: 5/6, bloque 2: 4/6)
