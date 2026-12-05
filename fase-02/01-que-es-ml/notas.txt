@@ -1,0 +1,39 @@
+LECCIÓN 2.01 · BLOQUE 1 — TU PRIMER MODELO
+
+REGLAS FRENTE A DATOS
+- Programación normal:  reglas + datos     → respuestas  (if estudio > 4: aprueba)
+- Machine learning:     datos + respuestas → REGLAS (el modelo las descubre)
+
+TIPOS DE ML
+- SUPERVISADO: ejemplos CON respuesta
+    · CLASIFICACIÓN → la respuesta es una CATEGORÍA (aprueba/suspende, spam/no)
+    · REGRESIÓN     → la respuesta es un NÚMERO (precio de un piso)
+- NO SUPERVISADO: ejemplos SIN respuesta (agrupar clientes parecidos)
+- POR REFUERZO: premios y castigos (robots, el RLHF de ChatGPT)
+
+BASELINE = el listón mínimo: decir siempre lo más común
+- 70 % aprueban → decir siempre "aprueba" ya acierta ~70 % (mi salida: 74 %)
+- Lo que vale de un modelo es lo que MEJORA al baseline
+- Cuidado: 99 % de acierto en fraude puede ser no detectar NINGÚN fraude
+
+MI PRIMER MODELO: CENTROIDE MÁS CERCANO
+- fit (aprender): punto medio de cada clase
+    aprobados: estudio 6,0 h | sueño 7,0 h
+    suspensos: estudio 2,5 h | sueño 5,0 h
+- predict: ¿a qué centroide estás más cerca? (distancia L2, lección 1.14)
+- fit / predict = la misma forma que usa scikit-learn
+- Precisión en el examen: 90 % (16 puntos más que el baseline)
+- Alumno nuevo (4,5 h estudio, 6 h sueño) → aprueba
+
+ENTRENAR Y EXAMINAR CON DATOS DISTINTOS
+- 400 alumnos para aprender (train) | 100 para examinar (test, nunca vistos)
+
+DONDE FALLA: datos en forma de ARO (una clase dentro de la otra)
+- El centroide del aro cae en su centro... ¡donde está la otra clase!
+- Centroides casi iguales: (-0,03; -0,06) y (0,13; 0,14) → precisión 56 %
+- NO HAY COMIDA GRATIS: cada modelo supone algo de los datos;
+  ninguno es el mejor para todo (el KNN de la 2.06 sí resuelve el aro)
+
+APUESTAS: baseline ~70 % ✅ (74 %) | centroide ~90 % ✅ | aro más del 90 % ❌ (56 %)
+
+TEST BLOQUE 1: 5/6
