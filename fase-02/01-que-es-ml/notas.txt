@@ -37,3 +37,37 @@ DONDE FALLA: datos en forma de ARO (una clase dentro de la otra)
 APUESTAS: baseline ~70 % ✅ (74 %) | centroide ~90 % ✅ | aro más del 90 % ❌ (56 %)
 
 TEST BLOQUE 1: 5/6
+
+
+LECCIÓN 2.01 · BLOQUE 2 — MEMORIZAR FRENTE A APRENDER
+
+TRES ALUMNOS
+- 😴 UNDERFITTING (se queda corto): regla demasiado simple → falla en todo
+- 🎯 APRENDE: entiende la idea de fondo → le va igual en práctica y en examen
+- 🦜 OVERFITTING (memoriza): se aprende hasta el ruido → 10 en práctica, se hunde en el examen
+
+TRES MONTONES DE DATOS
+- ENTRENAMIENTO (train): el modelo aprende → los ejercicios resueltos
+- VALIDACIÓN (val): elegir el mejor modelo → los exámenes de prueba
+- TEST: la nota final, UNA SOLA VEZ → el examen de verdad
+  (si lo miras muchas veces para decidir, deja de ser fiable)
+
+MI EXPERIMENTO: la realidad es una ola, 15 puntos con ruido
+grado | entrenamiento | validación
+    1 |     0,298     |    0,217      😴 una recta no sigue una ola
+    3 |     0,016     |    0,084      🎯 el mejor (lo elige la validación)
+    9 |     0,007     |    0,855      🦜 empieza a memorizar
+   14 |     0,000     | 16.447.817    🦜 pasa por los 15 puntos y entre ellos se dispara
+- En x = 0,05: realidad 0,31 | grado 3: -0,09 | grado 14: ¡6.778!
+- Test del grado 3: 0,063 | ruido de las medidas: 0,040 (el suelo, imposible de bajar)
+
+LA REGLA DE ORO
+- El error de ENTRENAMIENTO siempre baja al dar más flexibilidad
+  → NUNCA elegir un modelo por su error de entrenamiento
+- El de VALIDACIÓN baja, toca fondo y se dispara → el fondo marca el mejor modelo
+
+APUESTAS: grado 14 casi 0 en entrenamiento ✅ | también casi 0 en validación ❌ (16 millones) | elige el grado 1 ❌ (grado 3)
+
+TEST BLOQUE 2: 6/6
+
+LECCIÓN 2.01 COMPLETA: 11/12 (bloque 1: 5/6, bloque 2: 6/6)
