@@ -81,3 +81,41 @@ R² = 1 - (error del modelo / error de predecir siempre la media)
 APUESTAS: sin escalar llega al fondo ❌ (MSE 567 frente a 224,6) | escalado llega al fondo ✅ | R² > 0,9 ✅ (0,972)
 
 TEST BLOQUE 2: 6/6
+
+
+LECCIÓN 2.02 · BLOQUE 3 — CURVAS, RIDGE Y SCIKIT-LEARN
+
+REGRESIÓN POLINÓMICA = regresión LINEAL con columnas nuevas
+- x → x, x², x³, ... (x = 2 con grado 3 → 2, 4, 8)
+- y = w1·x + w2·x² + w3·x³ + ... + b
+- "Lineal" se refiere a los PESOS, no a la forma de la curva
+- Así se hicieron las curvas de grado 3 y 14 de la 2.01
+
+RIDGE = un FRENO para no memorizar (regularización L2)
+- Minimiza: error + alpha · (suma de los pesos al cuadrado)
+- Los ruedines de la 1.17 y el círculo de la 1.18
+- alpha = fuerza del freno → se elige con la VALIDACIÓN
+
+MI SALIDA: grado 14 con 15 puntos (la ola de la 2.01)
+ alpha  | validación | tamaño pesos
+      0 |   0,435    |   3.334     🦜 memoriza con pesos gigantes
+ 0,0001 |   0,097    |   25,9
+   0,01 |   0,081    |   15,4      🎯 el mejor (¡mejor que el grado 3 de la 2.01: 0,084!)
+      1 |   0,139    |    2,3
+   1000 |   0,595    |    0,1      😴 se queda corto (casi una recta plana)
+- Poco freno → memoriza | mucho freno → se queda corto | la U de siempre
+
+SCIKIT-LEARN: lo mismo en pocas líneas
+  modelo = make_pipeline(PolynomialFeatures(14), StandardScaler(), Ridge(alpha=0.01))
+  modelo.fit(X_train, y_train)     # aprende
+  modelo.predict(X_nuevo)          # predice
+  modelo.score(X_test, y_test)     # R²
+- PIPELINE: encadena las piezas en orden y el escalado aprende SOLO del train
+- Pisos del bloque 2 con scikit-learn: R² 0,972 = mi versión a mano
+  → hace las MISMAS matemáticas que yo programé: mi código era correcto
+
+APUESTAS: con ridge mucho mejor ✅ | alpha 1000 se queda corto ✅ | scikit-learn mejor ❌ (igual: 0,972)
+
+TEST BLOQUE 3: 6/6
+
+LECCIÓN 2.02 COMPLETA: 17/18 (bloque 1: 5/6, bloque 2: 6/6, bloque 3: 6/6)
