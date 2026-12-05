@@ -1,0 +1,47 @@
+LECCIÓN 2.02 · BLOQUE 1 — UNA RECTA QUE APRENDE SOLA
+
+EL MODELO: sueldo = w · años + b
+- w (peso): cuánto sube el sueldo por cada año
+- b (sesgo): el sueldo de partida (con 0 años)
+- UNA NEURONA ES EXACTAMENTE ESTO: w · x + b
+- APRENDER = encontrar los mejores w y b (los que dan menor MSE)
+
+DESCENSO DEL GRADIENTE (empezando en w = 0, b = 0)
+- error = predicción - real
+- grad_w = 2 · media(error · años)   ← cada error multiplicado por los años
+- grad_b = 2 · media(error)
+- w = w - tasa · grad_w  |  b = b - tasa · grad_b   (siempre EN CONTRA del gradiente)
+
+EL PASO 1 A MANO (tasa 0,01)
+- w = b = 0 → predice 0 para todos → error medio = -35,9 (sueldo medio)
+- grad_b = 2 · (-35,9) = -71,7  → b = 0 - 0,01 · (-71,7) = 0,717
+- grad_w = -430,7               → w = 0 - 0,01 · (-430,7) = 4,31
+- El empujón de w es ~6 veces mayor: se multiplica por los años (media 5,3)
+  (dos personas empujando un coche, una con una palanca 6 veces más larga)
+
+EL TIRA Y AFLOJA
+paso |  w   |  b
+  10 | 5,71 |  1,69   b casi en 0 → w se pasa para compensar (recta muy empinada)
+ 100 | 4,83 |  7,73   b sube despacio, w baja
+ 500 | 3,38 | 17,6
+2000 | 3,10 | 19,5   ✓ = ecuación normal (MSE 3,97 en los dos)
+- Regla real: 3 y 20. Aprendido: 3,10 y 19,51 (la diferencia es el ruido)
+- b tarda mucho porque sus empujones son pequeños → se arregla escalando (bloque 2)
+
+POR QUÉ LLEGA AL MISMO SITIO QUE LA FÓRMULA
+- El MSE de la regresión lineal es un CUENCO (convexo) → un solo fondo garantizado
+
+TASA DE APRENDIZAJE
+- 0,01 → baja poco a poco hasta el fondo
+- 0,04 → se pasa del fondo y rebota cada vez más alto:
+  MSE 5.040 → 6,52 × 10^14 en 20 pasos → infinito en el paso 1.041
+
+¿POR QUÉ GRADIENTE Y NO LA FÓRMULA DIRECTA?
+- La fórmula solo existe para casos como este (pocas columnas, cuenco)
+- Redes neuronales: millones de parámetros y una cordillera → solo gradiente
+
+PREDICCIÓN: 5 años → 19,5 + 3,1 · 5 = 35,0 mil €
+
+APUESTAS: el gradiente se queda lejos ❌ (llega exacto) | tasa ×4 se dispara ✅ | 5 años ~35 mil ✅
+
+TEST BLOQUE 1: 5/6
