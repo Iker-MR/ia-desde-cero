@@ -45,3 +45,39 @@ PREDICCIÓN: 5 años → 19,5 + 3,1 · 5 = 35,0 mil €
 APUESTAS: el gradiente se queda lejos ❌ (llega exacto) | tasa ×4 se dispara ✅ | 5 años ~35 mil ✅
 
 TEST BLOQUE 1: 5/6
+
+
+LECCIÓN 2.02 · BLOQUE 2 — VARIAS VARIABLES, ESCALAR Y R²
+
+REGRESIÓN MÚLTIPLE: un peso por columna
+- precio = w1·metros + w2·habitaciones + w3·antigüedad + w4·distancia + b
+- En código: X @ w + b (el resto del entrenamiento es igual que en el bloque 1)
+- 200 pisos: 160 para entrenar, 40 para el test
+
+EL PROBLEMA DE LAS ESCALAS
+- metros 40-150 | habitaciones 1-5 | antigüedad 0-60 | distancia 0-20
+- El peso de los metros recibe empujones ENORMES → hay que usar una tasa
+  minúscula (con 0,0001 ya explota) → los demás pesos casi no se mueven
+- Sin escalar (tasa 0,00005, 2.000 pasos): MSE 567,4 | b = 0,95 (¡el real era 50!)
+- Valle estrecho y alargado → bandazos (como en la 1.08)
+
+ESCALAR (estandarizar): (x - media) / desviación típica
+- Todas las columnas alrededor de 0, entre -2 y +2 → el valle se vuelve un CUENCO
+- ¡Media y desviación SOLO del TRAIN! Luego se aplican igual al test
+  (si no, el modelo "mira el examen")
+- Escalado (tasa 0,1, solo 200 pasos): MSE 224,6 = fórmula directa ✓
+- Ruido de los precios: 15 → 15² = 225 → ha llegado al SUELO
+
+QUÉ COLUMNA PESA MÁS (solo se puede comparar si están escaladas)
+- metros       +62,7   lo que más importa
+- distancia    -23,6   más lejos → más barato
+- habitaciones +16,0
+- antigüedad   -14,5   más viejo → más barato
+
+R² = 1 - (error del modelo / error de predecir siempre la media)
+- 1 = perfecto | 0 = igual que predecir la media | negativo = PEOR que la media
+- Mi test: 1 - 7.542 / 271.469 = 0,972 → elimina el 97 % del error de la media
+
+APUESTAS: sin escalar llega al fondo ❌ (MSE 567 frente a 224,6) | escalado llega al fondo ✅ | R² > 0,9 ✅ (0,972)
+
+TEST BLOQUE 2: 6/6
