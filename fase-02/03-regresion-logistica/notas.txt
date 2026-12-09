@@ -31,3 +31,42 @@ MI SALIDA (3.000 pasos, tasa 0,1)
 APUESTAS: lineal como mucho 1 ❌ (1,61) | logística cerca de 1 sin llegar ✅ | frontera 4-5 horas ✅ (4,47)
 
 TEST BLOQUE 1: 5/6
+
+
+LECCIÓN 2.03 · BLOQUE 2 — MATRIZ DE CONFUSIÓN Y UMBRAL
+
+EL PROBLEMA: enfermedad rara (5 % de enfermos) → 600 pacientes, 29 enfermos
+- Modelo tonto (siempre "sano"): EXACTITUD 95 % (571 / 600)... y 0 enfermos detectados
+
+MATRIZ DE CONFUSIÓN
+                    dice ENFERMO          dice SANO
+  está enfermo   VP (lo detecta ✓)     FN (se escapa ✗ el PELIGROSO)
+  está sano      FP (falsa alarma ✗)   VN (✓)
+
+MÉTRICAS (⚠️ "precisión" en ML NO es el % de aciertos)
+- EXACTITUD (accuracy)     = (VP + VN) / todos      → ¿qué parte acierta en total?
+- PRECISIÓN (precision)    = VP / (VP + FP)         → cuando da la alarma, ¿acierta?
+- EXHAUSTIVIDAD (recall)   = VP / (VP + FN)         → de los enfermos, ¿cuántos detecta?
+- F1 = 2·P·E / (P + E)                              → equilibra precisión y exhaustividad
+- Detector de metales: mucha exhaustividad = pita con todo
+                       mucha precisión     = solo pita si está seguro
+
+MI SALIDA (regresión logística, test de 600 pacientes)
+umbral | detectados | se escapan | falsas alarmas | exactitud | precisión | exhaust.
+  50 % |   15/29    |     14     |       6        |   97 %    |   71 %    |   52 %
+  30 % |   18/29    |     11     |      15        |   96 %    |   55 %    |   62 %
+  10 % |   20/29    |      9     |      49        |   90 %    |   29 %    |   69 %
+- Con 97 % de exactitud... ¡se le escapa la MITAD de los enfermos!
+- Hay 20 sanos por cada enfermo → en caso de duda, decir "sano" casi siempre sale bien
+
+EL UMBRAL (el 50 % lo eliges TÚ)
+- Bajarlo → más exhaustividad, menos precisión (más alarmas)
+- Subirlo → más precisión, menos exhaustividad
+- Depende de QUÉ ERROR ES MÁS CARO:
+  enfermedad grave → que se escape un enfermo es peor → umbral BAJO
+  filtro de spam → perder un correo importante es peor → umbral ALTO
+- Con umbral 10 % la exactitud BAJA (90 %), pero para un hospital seguramente es mejor
+
+APUESTAS: modelo tonto 50 % ❌ (95 %) | detecta a casi todos ❌ (15 de 29) | umbral bajo = más enfermos y más alarmas ✅
+
+TEST BLOQUE 2: 6/6
