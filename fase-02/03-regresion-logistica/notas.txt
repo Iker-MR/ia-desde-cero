@@ -1,0 +1,33 @@
+LECCIÓN 2.03 · BLOQUE 1 — DE NÚMEROS A PROBABILIDADES
+
+EL PROBLEMA: clasificar (aprueba = 1 / suspende = 0) con una RECTA
+- Regresión lineal: 0 horas → -0,19 | 5 horas → 0,56 | 12 horas → 1,61
+- ¡Una probabilidad de -19 % o de 161 % es imposible!
+- Una recta no tiene límites: sube y baja para siempre
+
+LA SIGMOIDE: aplasta cualquier número entre 0 y 1
+- sigmoide(z) = 1 / (1 + e^(-z))
+- sigmoide(-10) ≈ 0 | sigmoide(-2) = 0,12 | sigmoide(0) = 0,5
+  sigmoide(2) = 0,88 | sigmoide(10) ≈ 1 (0,99995; nunca llega a 1)
+
+REGRESIÓN LOGÍSTICA = RECTA + SIGMOIDE = UNA NEURONA
+- 1. z = w · horas + b         (la suma con pesos)
+- 2. probabilidad = sigmoide(z)  (la función de activación)
+- FRONTERA DE DECISIÓN: donde la probabilidad vale 50 % → w·x + b = 0 → x = -b / w
+
+CÓMO SE ENTRENA
+- Pérdida: ENTROPÍA CRUZADA (lección 1.09): castiga mucho estar muy seguro y fallar
+- Gradiente con la MISMA forma que la regresión lineal:
+  error = probabilidad - real
+  w -= tasa · media(error · horas) | b -= tasa · media(error)
+- Pérdida inicial 0,693 = ln(2) → el modelo empieza diciendo 50 % a todo
+
+MI SALIDA (3.000 pasos, tasa 0,1)
+- w = 1,49 | b = -6,67 | pérdida 0,693 → 0,199
+- Probabilidad de aprobar:
+  0 h → 0,13 % | 2 h → 2,4 % | 4 h → 33 % | 6 h → 91 % | 8 h → 99,5 % | 12 h → 99,999 %
+- Frontera: 6,67 / 1,49 = 4,47 horas (la real era 4,5) | precisión 93 %
+
+APUESTAS: lineal como mucho 1 ❌ (1,61) | logística cerca de 1 sin llegar ✅ | frontera 4-5 horas ✅ (4,47)
+
+TEST BLOQUE 1: 5/6
