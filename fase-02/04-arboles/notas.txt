@@ -29,3 +29,37 @@ PROFUNDIDAD Y SOBREAJUSTE (datos en aro con 10 % de ruido)
 - Señal de alarma: mucha distancia entre train y test.
 - En el aro, el centroide de la 2.01 sacaba 56 %; el árbol, 80 %:
   encadena preguntas y "encierra" el centro en rectángulos.
+
+  BLOQUE 2: RANDOM FOREST (muchos árboles que votan)
+--------------------------------------------------
+- Un árbol profundo es "caprichoso": con otra muestra de datos hace otras preguntas.
+  Mis 5 árboles: 72-74 % cada uno, y en el mismo punto 3 decían FUERA y 2 DENTRO.
+- Idea: preguntar a 100 árboles distintos y hacer lo que diga la mayoría.
+  Sus caprichos se cancelan entre sí.
+
+CÓMO SE HACEN DISTINTOS
+1. Bootstrap: cada árbol aprende con una muestra sacada CON reemplazo
+   (unos casos salen repetidos y otros no salen).
+2. Columnas al azar: en cada pregunta solo puede elegir entre algunas columnas
+   (max_features="sqrt"). Si todos fueran iguales, votar no serviría.
+
+NÚMERO DE ÁRBOLES (mi bosque a mano)
+- 1 -> 75 % | 5 -> 78 % | 25 -> 80 % | 100 -> 79 %
+- Más árboles NO sobreajustan: la votación se estabiliza y solo cuesta más tiempo.
+
+IMPORTANCIA DE VARIABLES (préstamos con 2 columnas basura)
+- deuda 55 % | sueldo 36 % | zapato 6 % | zodiaco 2 %
+- Lo basura nunca da 0 exacto (se usa por casualidad en grupitos pequeños).
+- Truco: añadir una columna aleatoria de referencia y desconfiar de lo que quede debajo.
+- Importancia = cuánto USÓ el modelo la columna, NO qué la CAUSA.
+
+DUELO EN EL ARO (test)
+- Regresión logística: 50 % -> una recta no separa un aro (= moneda al aire)
+- Árbol sin límite: 100 % train / 73 % test -> memoriza
+- Árbol profundidad 4: 78 %
+- Random forest (200): 84 % -> el mejor, con una frontera más suave
+
+CUÁNDO USAR ÁRBOLES / BOSQUES
+- Datos en TABLAS (clientes, ventas, fraude): bosques y XGBoost suelen ganar
+  a las redes neuronales. Pocos datos, sin escalar, rápidos y explicables.
+- Las redes neuronales ganan con imágenes, audio y texto.
