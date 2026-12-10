@@ -1,0 +1,31 @@
+LECCIÓN 2.04 - ÁRBOLES DE DECISIÓN Y RANDOM FORESTS
+====================================================
+
+BLOQUE 1: UN MODELO QUE HACE PREGUNTAS
+--------------------------------------
+- Un árbol de decisión es como "¿Quién es quién?": hace preguntas de sí/no
+  (¿deuda <= 35?) una tras otra hasta llegar a una hoja con la decisión.
+- No tiene pesos ni gradiente: aprende las preguntas buscando por fuerza bruta.
+
+GINI (cómo de mezclado está un grupo)
+- gini = 1 - p^2 - (1-p)^2   (p = proporción de "sí")
+- 0 = grupo puro | 0,5 = mitad y mitad (máximo con 2 clases)
+- 10 sí / 0 no -> 0,00 | 9/1 -> 0,18 | 5/5 -> 0,50
+
+LA MEJOR PREGUNTA
+- Prueba TODAS las columnas y TODOS los umbrales.
+- Para cada una calcula el Gini de los dos grupos, en media PONDERADA por tamaño
+  (si no, aislar 1 caso daría un grupo "puro" falso).
+- Se queda con la de menor Gini y repite dentro de cada mitad.
+
+MI RESULTADO (banco: regla real sueldo > 30 y deuda < 35)
+- El árbol encontró deuda <= 35,0 y sueldo <= 29,4 él solo -> 93 % de exactitud.
+- Hubo una pregunta inútil (las dos hojas decían DENEGAR): se puede "podar".
+
+PROFUNDIDAD Y SOBREAJUSTE (datos en aro con 10 % de ruido)
+- prof 1:  train 62 % | test 60 %  -> se queda corto
+- prof 4:  train 86 % | test 80 %  -> el punto bueno
+- prof 15: train 98 % | test 70 %  -> MEMORIZA (incluido el ruido)
+- Señal de alarma: mucha distancia entre train y test.
+- En el aro, el centroide de la 2.01 sacaba 56 %; el árbol, 80 %:
+  encadena preguntas y "encierra" el centro en rectángulos.
