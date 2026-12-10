@@ -34,3 +34,30 @@ PRÁCTICAS DEL DÍA (web del curso, hechas paso a paso)
 - power-iteration: 11/11 -> autovalor principal solo con multiplicaciones (PCA, SVD, PageRank)
 - pairwise-distances: 13/13 -> todas las distancias de golpe:
   |a-b|² = |a|² + |b|² - 2·(a·b), con A @ B.T y broadcasting
+
+BLOQUE 2: LOS LÍMITES DE KNN (Y SUS TRUCOS)
+-------------------------------------------
+LA MALDICIÓN DE LA DIMENSIONALIDAD
+- Con muchas columnas, todos los puntos acaban casi igual de lejos.
+- Mi resultado (cercano / lejano):
+  D = 2: 0,01 | D = 10: 0,20 | D = 100: 0,70 | D = 1000: 0,89
+- Con 1.000 columnas el "más cercano" está solo un 11 % más cerca que el más lejano.
+- Columnas basura (KNN K = 15, escalado):
+  0 -> 97 % | 2 -> 94 % | 10 -> 88 % | 50 -> 73 %
+- Antes de KNN: QUITAR columnas que no aportan + ESCALAR.
+- Los RAG funcionan con 1.536 dimensiones porque los datos reales no son
+  aleatorios: los textos parecidos se agrupan juntos.
+
+KNN PARA NÚMEROS (regresión)
+- En vez de votar, hace la MEDIA de los K vecinos.
+- Pisos de 40-160 m² a ~2.500 €/m²:
+  60 m² -> 154.350 € | 100 m² -> 265.107 € | 300 m² -> 399.892 € (¡no 750.000!)
+- KNN NO SABE EXTRAPOLAR: fuera de sus datos, repite lo del borde.
+  Una regresión lineal sí seguiría la recta.
+
+VELOCIDAD: FUERZA BRUTA vs KD-TREE (200.000 puntos)
+- Fuerza bruta: entrenar 8 ms   | predecir 2.000 puntos 330 ms
+- KD-tree:      entrenar 128 ms | predecir 2.000 puntos   8 ms
+- KD-tree = biblioteca ordenada: cuesta organizarla una vez,
+  pero luego cada búsqueda va directa a su estantería.
+- Compensa con MUCHAS consultas (como las bases de datos vectoriales).
