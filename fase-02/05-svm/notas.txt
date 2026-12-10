@@ -1,0 +1,31 @@
+LECCIÓN 2.05 - SUPPORT VECTOR MACHINES (SVM)
+============================================
+
+LA CARRETERA MÁS ANCHA
+- Si muchas rectas separan los grupos, la SVM elige la que deja el MARGEN
+  (la "carretera") más ancho. Más colchón para los datos nuevos.
+
+VECTORES DE SOPORTE (las piquetas de la tienda)
+- Solo los puntos que tocan el borde de la carretera deciden la frontera.
+- Mi resultado: 3 de 200 puntos. Al reentrenar SOLO con esos 3, la frontera
+  salió IDÉNTICA: 0,54*x1 + 0,44*x2 + 0,10 = 0
+- Diferencia con la logística: allí TODOS los puntos tiran un poco de la recta.
+
+EL PARÁMETRO C (datos que se solapan)
+- C = cuánto se castiga cada punto que se mete en la carretera.
+- C pequeño (0,01): tolerante -> margen 3,25 | 101 vectores | test 89 %
+- C grande (100):   estricto  -> margen 1,76 |  54 vectores | test 88 %
+- Se ajusta probando con datos de validación (como la profundidad de un árbol).
+
+EL TRUCO DEL KERNEL (el aro otra vez)
+- Ninguna recta separa un aro. Idea: añadir una dimensión.
+- SVM lineal: 54 %
+- SVM lineal + columna x1²+x2² (distancia al centro): 85 %
+  -> el centro queda abajo, el aro arriba, y un plano los corta
+     (visto desde arriba = un círculo).
+- Kernel RBF: 85 % -> hace lo mismo AUTOMÁTICAMENTE, sin calcular las columnas.
+- Random forest en el mismo aro: 84 %.
+
+CUÁNDO USAR SVM
+- Pocos datos y muchas columnas (por ejemplo, texto clásico o bioinformática).
+- Con muchísimos datos, imágenes o texto moderno ganan las redes neuronales.
