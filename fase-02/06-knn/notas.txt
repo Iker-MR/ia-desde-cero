@@ -1,0 +1,36 @@
+LECCIÓN 2.06 - KNN Y DISTANCIAS
+================================
+
+BLOQUE 1: DIME CON QUIÉN ANDAS...
+---------------------------------
+- KNN (K vecinos más cercanos): para clasificar un punto nuevo
+  1. calcula la distancia a TODOS los puntos de entrenamiento
+  2. coge los K más cercanos
+  3. votan -> gana la mayoría
+- Modelo PEREZOSO (lazy learning): no entrena nada, solo guarda los datos.
+  Todo el trabajo ocurre al predecir (por eso es lento con muchos datos).
+- Base de la búsqueda por similitud en RAG: buscar los "vecinos" de una pregunta.
+
+EJEMPLO: los 5 vecinos del punto (1,6, 1,0)
+- El más cercano (0,25) decía FUERA, pero votaron 3 DENTRO y 2 FUERA -> DENTRO.
+- Con más vecinos, un caso raro engaña menos.
+
+EL VALOR DE K (aro con 10 % de ruido)
+- K = 1:   train 100 % | test 80 %  -> memoriza (cada punto se responde a sí mismo)
+- K = 15:  train  89 % | test 86 %  -> el punto bueno
+- K = 151: train  50 % | test 49 %  -> se queda corto: votan tantos lejanos que
+                                        casi siempre gana la misma clase
+- K se elige con datos de VALIDACIÓN (como la profundidad o la C de la SVM).
+
+LA TRAMPA DE LAS UNIDADES
+- Cliente A (50.000 €, deuda 10 %):
+  B (50.300 €, deuda 55 %) -> distancia 303   <- ¡"más parecido" para el ordenador!
+  C (52.000 €, deuda 10 %) -> distancia 2.000
+- La columna con números grandes se come a las demás.
+- KNN sin escalar: 64 % | escalando: 96 %  -> con KNN, ESCALAR ES OBLIGATORIO.
+- Los árboles NO necesitan escalar: preguntan por una columna cada vez.
+
+PRÁCTICAS DEL DÍA (web del curso, hechas paso a paso)
+- power-iteration: 11/11 -> autovalor principal solo con multiplicaciones (PCA, SVD, PageRank)
+- pairwise-distances: 13/13 -> todas las distancias de golpe:
+  |a-b|² = |a|² + |b|² - 2·(a·b), con A @ B.T y broadcasting
