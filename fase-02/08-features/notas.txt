@@ -25,3 +25,28 @@ CATEGORÍAS: ONE-HOT
 - One-hot (una columna por ciudad): R² 0,98
 - Precio por m² aprendido: Sevilla 1.977 | Madrid 4.507 | Bilbao 3.008 |
   Barcelona 4.207 (reales: 2.000 | 4.500 | 3.000 | 4.200)
+
+BLOQUE 2: LOS DATOS REALES SON SUCIOS
+-------------------------------------
+DATOS QUE FALTAN (22 % sin sueldo; los que impagan lo esconden 4 veces más)
+- A) Borrar filas:            100 % -> ¡engañoso! no sabe responder al 26 %
+- B) Rellenar con la media:   93 %  | con los que no dicen el sueldo: 79 %
+- C) Media + "faltaba" (0/1): 95 %  | con los que no dicen el sueldo: 85 %
+- A veces, que FALTE el dato ya es información.
+
+TEXTO: BOLSA DE PALABRAS
+- Vocabulario (22 palabras) -> cada texto = vector que CUENTA cada palabra.
+- 'el decepcionante muy muy bastante lento' -> muy: 2, el resto: 1
+- Logística: 100 %. Negativas: horrible, frío, caro | Positivas: excelente,
+  delicioso, amable | Neutras: local, muy, servicio
+- PIERDE EL ORDEN: "plato excelente, servicio lento" = "plato lento,
+  servicio excelente" (mismo vector). Por eso existen los embeddings y
+  los transformers (posición: RoPE, 1.19).
+
+DATA LEAKAGE (la columna del futuro)
+- "Llamadas de recobro" solo existen DESPUÉS del impago.
+- Con esa columna: test 100 % | importancia 65 % | EN PRODUCCIÓN: 53 %
+  (dice "impago" al 0 %)
+- Modelo honesto (sueldo y deuda): 86 %, y ese 86 % es real.
+- Pregunta clave: ¿tendré este dato EN EL MOMENTO DE PREDECIR?
+- Alarma: resultado demasiado bueno + una columna con casi toda la importancia.
