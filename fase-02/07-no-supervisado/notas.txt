@@ -1,0 +1,32 @@
+LECCIÓN 2.07 - APRENDIZAJE NO SUPERVISADO
+=========================================
+
+BLOQUE 1: K-MEANS
+-----------------
+- No supervisado: los datos NO traen la respuesta. El modelo busca estructura solo
+  (como separar Lego sin instrucciones). Ejemplo: segmentar clientes.
+
+K-MEANS (los chiringuitos de la playa)
+1. Asignar: cada punto al centro más cercano (usé mi pairwise_sq_distances).
+2. Mover: cada centro a la media de sus puntos.
+3. Repetir hasta que no se muevan.
+- Inercia = suma de distancias² de cada punto a su centro (menor = grupos más compactos).
+
+MI RESULTADO (300 clientes: gasto y visitas, sin etiquetas)
+- Solo 3 vueltas: inercia 6.476 -> 1.768 -> 347.
+- Encontró 120 / 120 / 60 clientes, con centros en (1,4, 2,0), (4,0, 8,1) y (8,9, 4,0)
+  = ocasionales, habituales y VIP (los grupos reales que había creado).
+
+¿CUÁNTOS GRUPOS (K)?
+- La inercia SIEMPRE baja al subir K (con un centro por punto sería 0).
+  -> no se elige K por la inercia mínima.
+- Método del codo: K=2: 2.967 | K=3: 347 (gran bajada) | K=4: 288 (casi nada)
+- Silueta (-1 a 1, cerca de 1 = grupos bien separados):
+  K=2: 0,50 | K=3: 0,79 (máximo) | K=4: 0,61
+- Codo y silueta coinciden: K = 3.
+
+LA SUERTE DEL PRINCIPIO
+- 5 de 6 semillas: inercia 347. La semilla 11: 1.955, con grupos de 48/72/180
+  (juntó dos grupos reales y partió otro). Se quedó atascada.
+- sklearn lo evita con k-means++ (centros iniciales separados) y n_init (varias
+  ejecuciones, se queda con la de menor inercia).
