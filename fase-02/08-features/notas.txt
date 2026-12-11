@@ -1,0 +1,27 @@
+LECCIÓN 2.08 - FEATURE ENGINEERING
+==================================
+Mejorar las COLUMNAS muchas veces da más que cambiar de MODELO.
+"Basura entra, basura sale".
+
+BLOQUE 1: DAR AL MODELO LO QUE NECESITA
+---------------------------------------
+CREAR UNA COLUMNA NUEVA (conocimiento del dominio)
+- Regla del banco: conceder si deuda / sueldo < 0,35 (una DIAGONAL).
+- Árbol de 2 preguntas con [sueldo, deuda]: 83 % (solo puede hacer escalones)
+- Con [sueldo, deuda, ratio]: 100 % -> primera pregunta: ¿ratio <= 0,350?
+  (exactamente la regla real)
+
+LA HORA ES UN RELOJ (variables cíclicas)
+- Bar lleno de 22:00 a 2:00.
+- Logística con la hora (0-24): 84 %, pero dice "lleno" el 0 % de las veces.
+  -> ¡Es el baseline! Con un solo corte no puede ver los dos extremos de la noche.
+- Con seno y coseno de la hora: 100 % (dice "lleno" el 16 %, lo real).
+- 23:00-01:00: 22 horas con la hora | 0,52 en el reloj (igual que 11:00-13:00).
+- Sirve también para días de la semana y meses.
+- LECCIÓN: mirar QUÉ predice el modelo, no solo su exactitud.
+
+CATEGORÍAS: ONE-HOT
+- Ciudad como número (Sevilla=0... Barcelona=3): inventa un orden -> R² 0,65
+- One-hot (una columna por ciudad): R² 0,98
+- Precio por m² aprendido: Sevilla 1.977 | Madrid 4.507 | Bilbao 3.008 |
+  Barcelona 4.207 (reales: 2.000 | 4.500 | 3.000 | 4.200)
