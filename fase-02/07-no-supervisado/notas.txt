@@ -30,3 +30,31 @@ LA SUERTE DEL PRINCIPIO
   (juntó dos grupos reales y partió otro). Se quedó atascada.
 - sklearn lo evita con k-means++ (centros iniciales separados) y n_init (varias
   ejecuciones, se queda con la de menor inercia).
+
+BLOQUE 2: GRUPOS DE FORMAS RARAS, ANOMALÍAS Y GMM
+-------------------------------------------------
+EL PUNTO DÉBIL DE K-MEANS
+- Solo hace grupos REDONDOS alrededor de un centro.
+- En el aro: k-means ARI 0,09 (como al azar) | DBSCAN ARI 1,00 (perfecto)
+- ARI: 1 = grupos idénticos a los reales, 0 = como al azar.
+
+DBSCAN (grupos por densidad = el rumor en un concierto)
+- Un punto con al menos min_samples vecinos a menos de eps está "en la multitud".
+- El grupo crece de vecino en vecino: puede tener CUALQUIER forma.
+- Los puntos solitarios = RUIDO (etiqueta -1).
+- No hay que decirle K. Lo que hay que ajustar es eps:
+  eps 0,1 -> 347 de ruido | eps 0,3 -> 10 trozos | eps 0,5-1,0 -> 2 grupos (bien)
+  eps 3 -> todo en 1 grupo
+
+DETECTAR ANOMALÍAS
+- 300 clientes normales + 6 raros: DBSCAN marcó los 6 como ruido
+  y solo 2 falsas alarmas de 300.
+- Lo que no encaja en ningún grupo: fraude, errores o casos especiales.
+  No se borra sin mirar: se investiga.
+
+GMM (grupos con probabilidades)
+- k-means: un grupo, sin matices. GMM: probabilidad de cada grupo.
+- Cliente de 660 €/mes y 5,8 visitas:
+  k-means -> VIP (sin dudas) | GMM -> 65 % habitual, 35 % VIP
+- El GMM tiene en cuenta el tamaño (120 habituales frente a 60 VIP)
+  y lo dispersos que están los grupos.
