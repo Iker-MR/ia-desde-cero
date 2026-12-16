@@ -29,3 +29,31 @@ ESTRATIFICAR (datos desequilibrados: 5 fraudes de 100)
 - Al azar: [1, 1, 1, 0, 2] | [1, 0, 2, 2, 0] | [1, 1, 0, 1, 2] -> trozos sin fraudes
 - Estratificado: [1, 1, 1, 1, 1] (como repartir cartas)
 - En sklearn: StratifiedKFold.
+
+BLOQUE 2: MÉTRICAS A FONDO
+--------------------------
+EL UMBRAL = BOTÓN DE SENSIBILIDAD (alarma del coche)
+- umbral 0,9: pillo 10 % de fraudes  | molesto al 0 % de honrados
+- umbral 0,5: pillo 84 %             | molesto al 12 %
+- umbral 0,1: pillo 100 %            | molesto al 88 %
+- No hay umbral "correcto": depende de lo que cuesta cada error.
+
+CURVA ROC Y AUC
+- ROC: el equilibrio fraudes pillados / honrados molestados en TODOS los umbrales.
+- AUC = probabilidad de que un fraude al azar puntúe más que un honrado al azar.
+- Mide lo bien que ORDENA, sin elegir umbral. 1 = perfecto | 0,5 = moneda.
+- Mi AUC a mano: 0,946 = sklearn 0,946. Modelo al azar: 0,53.
+
+CUANDO LO QUE BUSCAS ES MUY RARO (1 % de fraudes)
+- AUC 0,97 (¡parece buenísimo!)
+- Para pillar el 80 %: 404 alarmas = 80 fraudes + 324 honrados.
+  -> solo el 20 % de las alarmas son fraude de verdad.
+- El 3 % de 9.900 honrados son muchas personas frente a 100 fraudes.
+- PR-AUC: 0,55 -> mucho más honesta. Con casos raros: precisión / PR-AUC.
+
+MÉTRICAS DE REGRESIÓN (10 pisos)
+- MAE: error medio (fácil de explicar).
+- RMSE: eleva al cuadrado -> castiga mucho los errores GRANDES.
+- A (falla 20 mil en todos):    MAE 20 | RMSE 20 | R² 0,93
+- B (clava 9, falla 200 en uno): MAE 20 | RMSE 63 | R² 0,26
+- Si un error grande es una catástrofe -> mirar el RMSE.
