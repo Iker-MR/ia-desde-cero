@@ -1,0 +1,31 @@
+LECCIÓN 2.09 - EVALUACIÓN DE MODELOS
+====================================
+Pregunta clave: ¿mi modelo funciona de verdad, o me estoy engañando?
+
+BLOQUE 1: VALIDACIÓN
+--------------------
+TRAIN / VALIDACIÓN / TEST (como estudiar un examen)
+- Train = apuntes -> aprender
+- Validación = simulacros -> DECIDIR (K, profundidad, C...)
+- Test = examen final -> medir UNA SOLA VEZ, al final
+
+UN SOLO REPARTO DEPENDE DE LA SUERTE
+- Exactitud real del modelo (20.000 datos nuevos): 85 %
+- 8 repartos 80/20 del MISMO modelo: 88 | 80 | 88 | 80 | 82 | 75 | 85 | 88 %
+- Con 40 clientes de test, cada uno vale 2,5 puntos.
+
+VALIDACIÓN CRUZADA (K-FOLD)
+- 5 trozos: cada uno es test una vez, se entrena con los otros 4.
+- Mis trozos: 80 | 90 | 78 | 85 | 82 % -> media 83 % ± 4 % (real: 85 %)
+- Todos los datos evalúan, y el ± dice cuánto fiarse.
+
+LA TRAMPA DE ELEGIR MIRANDO EL TEST
+- 100 modelos que tiran una moneda, test de 40 clientes:
+  el "mejor" saca 78 % en test... y 50 % con datos nuevos.
+- Al elegir entre muchos modelos o hiperparámetros mirando el test,
+  eliges al MÁS AFORTUNADO. Decide con validación; test solo al final.
+
+ESTRATIFICAR (datos desequilibrados: 5 fraudes de 100)
+- Al azar: [1, 1, 1, 0, 2] | [1, 0, 2, 2, 0] | [1, 1, 0, 1, 2] -> trozos sin fraudes
+- Estratificado: [1, 1, 1, 1, 1] (como repartir cartas)
+- En sklearn: StratifiedKFold.
