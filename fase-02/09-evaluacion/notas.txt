@@ -57,3 +57,27 @@ MÉTRICAS DE REGRESIÓN (10 pisos)
 - A (falla 20 mil en todos):    MAE 20 | RMSE 20 | R² 0,93
 - B (clava 9, falla 200 en uno): MAE 20 | RMSE 63 | R² 0,26
 - Si un error grande es una catástrofe -> mirar el RMSE.
+
+BLOQUE 3: CURVAS DE APRENDIZAJE Y TRAMPAS DE EVALUACIÓN
+-------------------------------------------------------
+CURVA DE APRENDIZAJE: ¿me compensa conseguir más datos?
+datos | logística (train / val) | árbol (train / val)
+   20 |   80 % / 63 %          |  100 % / 63 %
+  100 |   64 % / 62 %          |  100 % / 75 %
+ 4000 |   62 % / 60 %          |  100 % / 80 %
+- Bajas y juntas (logística) -> modelo demasiado simple: más datos NO ayudan.
+  Hace falta un modelo mejor o mejores columnas.
+- Train alto y val subiendo (árbol) -> memoriza: más datos SÍ ayudan.
+
+EL ERROR MÁS TRAICIONERO: preparar con TODOS los datos antes de validar
+- 100 pacientes, 5.000 columnas de PURO RUIDO, diagnóstico al azar:
+  MAL (elijo 20 columnas con todos los datos y luego valido): 93 % (¡falso!)
+  BIEN (elijo columnas dentro de cada trozo con su train):    57 % (la verdad)
+- Es elegir los temas de estudio mirando las respuestas del examen.
+- Regla: toda decisión (escalar, elegir columnas, rellenar...) DENTRO de cada
+  trozo. En sklearn: make_pipeline(...) dentro de cross_val_score.
+
+LA MISMA PERSONA EN LOS DOS LADOS
+- 50 pacientes, 10 análisis cada uno, diagnóstico sin relación real (KNN K=1):
+  reparto por filas: 100 % (reconoce a la persona) | por pacientes: 46 %
+- Solución: GroupKFold (cada grupo entero a un lado).
